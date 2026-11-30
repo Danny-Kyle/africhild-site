@@ -1,10 +1,10 @@
 export const SITE = {
   name: "The AfriChild Education and Development Initiative",
-  short: "AfriChild",
+  short: "The Africhild Initiative",
   tagline: "Equipping Children. Empowering Schools. Shaping Futures.",
   // Fill these in. Public by design. whatsapp = international format, digits only (e.g. 2348012345678).
   email: "info@theafrichildinitiative.com", // general enquiries
-  schoolsEmail: "theafrichildinitiative@gmail.com", // optional; falls back to email
+  schoolsEmail: "info@theafrichildinitiative.com", // optional; falls back to email
   whatsapp: "2348029594587",
 };
 export const NAV = [
@@ -82,9 +82,9 @@ export const STEPS = [
   ],
   [
     "Parent communication",
-    "The school informs parents; AfriChild provides a template letter.",
+    "The school informs parents; The Africhild Initiative provides a template letter.",
   ],
-  ["Programme launch", "AfriChild delivers a launch session at the school."],
+  ["Programme launch", "The Africhild Initiative delivers a launch session at the school."],
 ];
 // Add real posts here. No posts = honest empty state. Never add invented stories.
 export const UPDATES: { title: string; date: string; body: string }[] = [];

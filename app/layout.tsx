@@ -7,7 +7,7 @@ export default function Root({children}:{children:React.ReactNode}){
  const to=SITE.email;
  return <html lang="en"><body><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a>
  <header className="bg-forest text-chalk"><Wrap className="flex flex-wrap items-center justify-between gap-3 py-4">
-  <Link href="/" className="font-display text-2xl font-extrabold">AfriChild</Link>
+  <Link href="/" className="font-display text-2xl font-extrabold">The Africhild Initiative</Link>
   <nav aria-label="Main"><ul className="flex flex-wrap gap-x-5 gap-y-1 text-base">{NAV.map(([l,h])=><li key={h}><Link href={h} className="hover:underline">{l}</Link></li>)}</ul></nav></Wrap></header>
  <main id="main">{children}</main>
  <footer className="bg-ink text-chalk py-10 mt-8"><Wrap className="grid gap-6 md:grid-cols-3 text-base">
