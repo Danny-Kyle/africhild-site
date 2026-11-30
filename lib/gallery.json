@@ -1,7 +1,32 @@
 [
-    {},
-    {},
-    {},
-    {},
-    {}
+  {
+    "src": "/media/DSC 001 resized.jpg",
+    "w": 6000,
+    "h": 4000,
+    "alt": "AfriChild interactive learning and career orientation session"
+  },
+  {
+    "src": "/media/DSC 014 resized.jpg",
+    "w": 5893,
+    "h": 3929,
+    "alt": "Pupils participating in group activities and discussion"
+  },
+  {
+    "src": "/media/DSC  017 resized.jpg",
+    "w": 5715,
+    "h": 3810,
+    "alt": "Children in an AfriChild school-based workshop"
+  },
+  {
+    "src": "/media/DSC 018 resized.jpg",
+    "w": 4545,
+    "h": 3948,
+    "alt": "Students building self-awareness and problem-solving skills"
+  },
+  {
+    "src": "/media/DSC 019 resized.jpg",
+    "w": 4556,
+    "h": 3975,
+    "alt": "Founding partner school pupils engaged in character development"
+  }
 ]

@@ -7,9 +7,7 @@ export default function Home() {
   return (
     <>
       <section className="relative overflow-hidden bg-forest text-chalk py-20">
-        {MEDIA.heroVideo && (
-          <HeroVideo src={MEDIA.heroVideo} poster={MEDIA.heroPoster} />
-        )}
+        <HeroVideo poster={MEDIA.heroPoster} />
         <Wrap className="relative z-10">
           <h1 className="rise font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-chalk">
             Equipping Children.
