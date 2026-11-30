@@ -1,11 +1,16 @@
 import { Btn, Sec, Wrap } from "@/components/ui";
 import Link from "next/link";
+import HeroVideo from "@/components/HeroVideo";
+import { MEDIA } from "@/lib/media";
 import { PILLARS, STEPS, UPDATES } from "@/lib/content";
 export default function Home() {
   return (
     <>
-      <section className="bg-forest text-chalk py-20">
-        <Wrap>
+      <section className="relative overflow-hidden bg-forest text-chalk py-20">
+        {MEDIA.heroVideo && (
+          <HeroVideo src={MEDIA.heroVideo} poster={MEDIA.heroPoster} />
+        )}
+        <Wrap className="relative z-10">
           <h1 className="rise font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-chalk">
             Equipping Children.
             <br />
@@ -38,15 +43,12 @@ export default function Home() {
         </div>
       </Sec>
       <Sec tint>
-        <h2 className="text-3xl font-bold">
-          Why The Africhild Initiative exists
-        </h2>
+        <h2 className="text-3xl font-bold">Why The Africhild Initiative exists</h2>
         <p className="mt-4 max-w-3xl">
           Schools carry enormous responsibility, yet the formal curriculum
           rarely makes room for career awareness, an entrepreneurial mindset,
-          and values and identity. The Africhild Initiative brings these into
-          the school, alongside the academic programme and not in competition
-          with it.
+          and values and identity. The Africhild Initiative brings these into the school,
+          alongside the academic programme and not in competition with it.
         </p>
       </Sec>
       <Sec>
@@ -68,9 +70,8 @@ export default function Home() {
         <p className="mt-4 max-w-3xl">
           Jane Ochuma, PHRi, is a human resource professional with a background
           in human capital development and workforce readiness, and a mother of
-          two young children. She founded The Africhild Initiative to bridge the
-          gap between what children are taught and what they need to thrive in
-          life.
+          two young children. She founded The Africhild Initiative to bridge the gap between
+          what children are taught and what they need to thrive in life.
         </p>
         <p className="mt-3">
           <Link className="underline" href="/about/">
@@ -88,8 +89,8 @@ export default function Home() {
           </p>
         ) : (
           <p className="mt-3 max-w-3xl">
-            The Africhild Initiative is launching its first school programme. We
-            are inviting founding partner schools to shape it with us.
+            The Africhild Initiative is launching its first school programme. We are inviting
+            founding partner schools to shape it with us.
           </p>
         )}
       </Sec>
