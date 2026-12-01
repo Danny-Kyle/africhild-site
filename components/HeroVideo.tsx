@@ -1,22 +1,17 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-
-const HERO_VIDEOS = [
-  '/media/Video 1.mp4',
-  '/media/Video 2.mp4',
-];
+import { HERO_VIDEOS, getSessionHeroPair } from '@/lib/sessionMedia';
 
 export default function HeroVideo({ src: initialSrc, poster }: { src?: string; poster?: string }) {
-  const [src, setSrc] = useState(initialSrc || HERO_VIDEOS[0]);
+  const [src, setSrc] = useState<string>(initialSrc || HERO_VIDEOS[0]);
   const [playing, setPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    // Choose one of the 2 videos at random on page load
-    const picked = HERO_VIDEOS[Math.floor(Math.random() * HERO_VIDEOS.length)];
-    setSrc(picked);
-  }, []);
+    if (initialSrc) return;
+    setSrc(getSessionHeroPair().hero);
+  }, [initialSrc]);
 
   useEffect(() => {
     const video = videoRef.current;
