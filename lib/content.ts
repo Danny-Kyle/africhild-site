@@ -12,7 +12,6 @@ export const NAV = [
   ["Programmes", "/programmes/"],
   ["For Schools", "/for-schools/"],
   ["Get Involved", "/get-involved/"],
-  ["Updates", "/updates/"],
   ["Resources", "/resources/"],
   ["Contact", "/contact/"],
 ];

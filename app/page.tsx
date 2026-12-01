@@ -1,12 +1,18 @@
 import { Btn, Sec, Wrap } from "@/components/ui";
 import Link from "next/link";
 import HeroVideo from "@/components/HeroVideo";
-import { MEDIA } from "@/lib/media";
-import { PILLARS, STEPS, UPDATES } from "@/lib/content";
+import InlineVideo from "@/components/InlineVideo";
+import VideoPlayer from "@/components/VideoPlayer";
+import Carousel from "@/components/Carousel";
+import { MEDIA, GALLERY } from "@/lib/media";
+import { PILLARS, STEPS } from "@/lib/content";
+
 export default function Home() {
+  const featured = MEDIA.updateVideo;
+
   return (
     <>
-      <section className="relative overflow-hidden bg-forest text-chalk py-20">
+      <section className="relative overflow-hidden bg-forest text-chalk py-20 md:py-28">
         <HeroVideo poster={MEDIA.heroPoster} />
         <Wrap className="relative z-10">
           <h1 className="rise font-display text-5xl md:text-7xl font-extrabold leading-[1.05] text-chalk">
@@ -29,6 +35,7 @@ export default function Home() {
           </div>
         </Wrap>
       </section>
+
       <Sec>
         <h2 className="text-3xl font-bold">Four programme pillars</h2>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -39,16 +46,47 @@ export default function Home() {
             </article>
           ))}
         </div>
+
+        {GALLERY.length > 0 && (
+          <div className="mt-12 border-t border-forest/15 pt-10">
+            <div className="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+              <div>
+                <h3 className="text-2xl font-bold">Inside our school sessions</h3>
+                <p className="mt-1 max-w-2xl text-base text-ink/80">
+                  Interactive workshops, strengths discovery, and group activities brought directly into the classroom.
+                </p>
+              </div>
+              <Link className="text-base font-semibold text-forest underline underline-offset-4 hover:text-ink" href="/programmes/">
+                Explore all four pillars
+              </Link>
+            </div>
+            <Carousel images={GALLERY} label="Programme photos" />
+          </div>
+        )}
       </Sec>
+
       <Sec tint>
-        <h2 className="text-3xl font-bold">Why The Africhild Initiative exists</h2>
-        <p className="mt-4 max-w-3xl">
-          Schools carry enormous responsibility, yet the formal curriculum
-          rarely makes room for career awareness, an entrepreneurial mindset,
-          and values and identity. The Africhild Initiative brings these into the school,
-          alongside the academic programme and not in competition with it.
-        </p>
+        <div className="grid gap-8 md:grid-cols-12 items-center">
+          <div className="md:col-span-6">
+            <h2 className="text-3xl font-bold">Why The Africhild Initiative exists</h2>
+            <p className="mt-4">
+              Schools carry enormous responsibility, yet the formal curriculum
+              rarely makes room for career awareness, an entrepreneurial mindset,
+              and values and identity. The Africhild Initiative brings these into the school,
+              alongside the academic programme and not in competition with it.
+            </p>
+            <p className="mt-4">
+              <Link className="font-semibold text-forest underline underline-offset-4 hover:text-ink" href="/for-schools/">
+                See how we work with schools
+              </Link>
+            </p>
+          </div>
+          <div className="md:col-span-6">
+            <InlineVideo label="AfriChild students participating in school workshops" />
+          </div>
+        </div>
       </Sec>
+
       <Sec>
         <h2 className="text-3xl font-bold">How a school partnership works</h2>
         <ol className="mt-6 grid gap-5 md:grid-cols-4">
@@ -63,35 +101,36 @@ export default function Home() {
           ))}
         </ol>
       </Sec>
+
       <Sec tint>
-        <h2 className="text-3xl font-bold">From our founder</h2>
-        <p className="mt-4 max-w-3xl">
-          Jane Ochuma, PHRi, is a human resource professional with a background
-          in human capital development and workforce readiness, and a mother of
-          two young children. She founded The Africhild Initiative to bridge the gap between
-          what children are taught and what they need to thrive in life.
-        </p>
-        <p className="mt-3">
-          <Link className="underline" href="/about/">
-            Read more about us
-          </Link>
-        </p>
+        <div className="grid gap-8 md:grid-cols-12 items-center">
+          {featured.src && (
+            <div className="md:col-span-7">
+              <VideoPlayer
+                src={featured.src}
+                poster={featured.poster}
+                title={featured.title || "The AfriChild Initiative programme in action"}
+                captions={featured.captions}
+              />
+            </div>
+          )}
+          <div className={featured.src ? "md:col-span-5" : "md:col-span-12"}>
+            <h2 className="text-3xl font-bold">From our founder</h2>
+            <p className="mt-4">
+              Jane Ochuma, PHRi, is a human resource professional with a background
+              in human capital development and workforce readiness, and a mother of
+              two young children. She founded The Africhild Initiative to bridge the gap between
+              what children are taught and what they need to thrive in life.
+            </p>
+            <p className="mt-4">
+              <Link className="font-semibold text-forest underline underline-offset-4 hover:text-ink" href="/about/">
+                Read more about us
+              </Link>
+            </p>
+          </div>
+        </div>
       </Sec>
-      <Sec>
-        <h2 className="text-3xl font-bold">Programme updates</h2>
-        {UPDATES.length ? (
-          <p>
-            <Link className="underline" href="/updates/">
-              See the latest updates
-            </Link>
-          </p>
-        ) : (
-          <p className="mt-3 max-w-3xl">
-            The Africhild Initiative is launching its first school programme. We are inviting
-            founding partner schools to shape it with us.
-          </p>
-        )}
-      </Sec>
+
       <section className="bg-sun py-14">
         <Wrap>
           <h2 className="text-3xl font-bold text-ink">
