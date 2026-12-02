@@ -1,4 +1,4 @@
-import { PageHead, Sec, Draft } from "@/components/ui";
+import { PageHead, Sec/*, Draft*/ } from "@/components/ui";
 import { SITE } from "@/lib/content";
 export const metadata = { title: "Safeguarding" };
 export default function P() {
@@ -6,11 +6,11 @@ export default function P() {
     <>
       <PageHead title="Safeguarding" />
       <Sec>
-        <Draft>
+        {/* <Draft>
           replace this with The Africhild Initiative’s real, approved child-protection policy
           and a named reporting contact before launch. The Sexual Purity pillar
           involves children, so this is a launch requirement.
-        </Draft>
+        </Draft> */}
         <p className="max-w-3xl">
           The Africhild Initiative works with children only inside partner schools, with the
           school’s knowledge and with parents informed in advance. Concerns

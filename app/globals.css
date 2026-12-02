@@ -11,7 +11,7 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 3px solid #F2B705;
+  outline: 3px solid theme('colors.gold');
   outline-offset: 2px;
 }
 
@@ -57,7 +57,7 @@ h1, h2, h3 {
 }
 
 .site-header .site-menu::backdrop {
-  background: rgb(18 33 31 / 0.4);
+  background: color-mix(in srgb, theme('colors.navy') 55%, transparent);
 }
 
 @supports not selector(:popover-open) {
@@ -126,7 +126,7 @@ h1, h2, h3 {
 }
 
 .site-menu a[aria-current="page"] {
-  color: #F2B705;
+  color: theme('colors.gold');
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;

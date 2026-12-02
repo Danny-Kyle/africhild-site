@@ -18,7 +18,7 @@ export default function VideoPlayer({
           playsInline
           poster={poster || undefined}
           aria-label={title}
-          className="w-full aspect-video object-contain bg-black"
+          className="w-full aspect-video object-contain bg-ink"
         >
           <source src={encodeURI(src)} type="video/mp4" />
           {captions && (
